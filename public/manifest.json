@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Alertify",
+  "description": "Monitors your child’s chats for signs of danger or distress and sends real-time alerts to parents when unsafe content is detected.",
+  "version": "1.0",
+  "icons" : {
+    "128" : "icons/eevee2.png"
+  },
+  "action": {
+    "default_popup": "index.html"
+  },
+    "content_scripts": [
+    {
+      "js": ["contentScript.js"],
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"]
+    }
+  ],
+  "background": {
+  "service_worker": "background.js"
+},
+  "permissions": ["storage", "tabs", "scripting"]
+}
