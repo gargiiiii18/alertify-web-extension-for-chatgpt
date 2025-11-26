@@ -1,73 +1,134 @@
-# React + TypeScript + Vite
+# Parental Alert Extension
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A Chrome extension designed to protect children by monitoring their chats in real time. If a message is detected as unsafe—signs of distress, self-harm, bullying, or other concerning behavior—the extension immediately alerts their parents via SMS.  
 
-Currently, two official plugins are available:
+Unlike standard resources like helpline numbers, this system provides **tangible, real-world support** by notifying someone who can act instantly: a parent or guardian.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## Table of Contents
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+- [Purpose](#purpose)  
+- [Features](#features)  
+- [Demo](#demo)  
+- [Installation & Setup](#installation--setup)  
+- [Usage](#usage)  
+- [Technologies Used](#technologies-used)  
+- [Contributing](#contributing)  
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Purpose
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Children often reach out in distress, but AI chat companions or helpline numbers alone can’t provide immediate physical support. This extension ensures that when an LLM detects concerning messages, **parents are notified instantly**, giving the child a real-world safety net and tangible help.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Features
+
+- **Real-Time Monitoring:** Tracks messages as children type and send them.  
+- **Instant Parental Alerts:** Sends SMS to the parent/guardian phone number provided during setup.  
+- **Safety Categories:** Detects self-harm, bullying, explicit content, stranger danger, and more.  
+- **Fallback for LLM Limitations:** Covers cases where AI may fail to provide adequate support.  
+- **Uplifting Messages:** Displays motivational affirmations on the popup even when no distress is detected.  
+
+---
+
+## Demo
+
+*(insert screenshot here showing alert flow)*
+
+---
+
+## Installation & Setup
+
+### Backend Setup
+
+1. Navigate to the backend directory:
+
+```bash
+cd backend
+```
+2. Install dependencies:
+
+```bash
+npm install
+```
+3. Start the backend server using nodemon:
+
+```bash
+nodemon server.js
+```
+The backend monitors messages in real time and triggers SMS alerts when necessary.
+
+### Environment Variables
+
+Environment Variables
+
+Create a .env file in the backend folder with the following keys:
+
+```bash
+TWILIO_SID=your_twilio_account_sid
+TWILIO_AUTH=your_twilio_auth_token
+TWILIO_PHONE=your_twilio_phone_number
+HIVE_API_KEY=your_hive_api_key
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+TWILIO_SID – Your Twilio Account SID
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+TWILIO_AUTH – Your Twilio Auth Token
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+TWILIO_PHONE – The phone number from which SMS alerts will be sent
+
+HIVE_API_KEY – API key for message moderation / AI service
+
+Make sure to create accounts on Twilio and Hive to get these credentials.
+
+### Frontend / Extension Setup
+
+1. Go to the frontend directory (or project root if combined with Vite setup).
+
+2. Install dependencies:
+
+```bash
+npm install
 ```
+3. Build the frontend:
+
+```bash
+npm run build
+```
+4. Load the extension in Chrome:
+
+Open `chrome://extensions/`
+
+Enable **Developer Mode**
+
+Click **Load unpacked** and select the dist/ folder
+
+## Usage
+
+1. Open the extension popup in Chrome.
+2. Setup a twilio registered and verified phone number on first time setup.
+3. Child chats with the AI companion.  
+4. The backend monitors messages in real time for unsafe content.  
+5. If a message is flagged, an SMS alert is sent to the parent/guardian on the number set during initial setup.  
+6. Uplifting affirmations are shown to encourage positive interactions even when no distress is detected.
+
+---
+
+## Technologies Used
+
+- **Frontend:** React, TypeScript, Tailwind CSS  
+- **Backend:** Node.js  
+- **AI Integration:** ChatGPT  
+- **Notifications:** Twilio SMS  
+- **Extension Platform:** Chrome Extensions (Manifest V3)
+
+## Contributing
+
+1. Fork the repository
+2. Create a new branch `(git checkout -b feature-name)`
+3. Make your changes and commit `(git commit -m "Description of change")`
+4. Push to your branch `(git push origin feature-name)`
+5, Open a Pull Request
